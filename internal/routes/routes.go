@@ -72,6 +72,7 @@ func registerRoutes(
 		protected.GET("/orders", middleware.RequirePermission(models.OrdersRead), orderHandler.GetOrders)
 		protected.GET("/orders/analytics/suppliers", middleware.RequirePermission(models.AnalyticsRead), orderHandler.GetSupplierStats)
 		protected.GET("/orders/:id", middleware.RequirePermission(models.OrdersRead), orderHandler.GetOrderByID)
+		protected.POST("/orders/print-preview", middleware.RequirePermission(models.OrdersRead), handlers.PrintPreview(cfg.PrintChromiumPath))
 		protected.POST("/orders/:id/repeat", middleware.RequirePermission(models.OrdersRead), middleware.RequirePermission(models.DraftsWrite), drafts.Repeat)
 		protected.POST("/orders/:id/ai-edit", middleware.RequirePermission(models.OrdersRead), middleware.RequirePermission(models.OrdersWrite), middleware.RequirePermission(models.DraftsWrite), middleware.RequirePermission(models.AssistantUse), drafts.StartOrderEdit)
 		protected.PUT("/orders/:id", middleware.RequirePermission(models.OrdersWrite), orderHandler.UpdateOrder)
