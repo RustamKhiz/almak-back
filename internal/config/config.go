@@ -24,6 +24,7 @@ type Config struct {
 	DeepSeekModel        string
 	DeepSeekBaseURL      string
 	WhisperDirectory     string
+	PrintChromiumPath    string
 }
 
 func LoadConfig() (Config, error) {
@@ -54,6 +55,7 @@ func LoadConfig() (Config, error) {
 		DeepSeekModel:        getEnv("DEEPSEEK_MODEL", "deepseek-flash"),
 		DeepSeekBaseURL:      getEnv("DEEPSEEK_BASE_URL", "https://api.deepseek.com"),
 		WhisperDirectory:     getEnv("WHISPER_DIRECTORY", "/opt/almak-whisper"),
+		PrintChromiumPath:    os.Getenv("PRINT_CHROMIUM_PATH"),
 	}
 
 	if err := validate(cfg); err != nil {
